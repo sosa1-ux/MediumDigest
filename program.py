@@ -48,3 +48,11 @@ clean_df['cluster'] = kmeans.fit_predict(clean_df[percentages_columns])
 clean_df['cluster'].value_counts().sort_index()
 clean_df.groupby('cluster')[percentages_columns].mean().round(1)
 clean_df.groupby("cluster")[["County Name", "State"]].head(2)
+
+
+kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+clean_df['cluster'] = kmeans.fit_predict(clean_df[percentages_columns])
+
+clean_df['cluster'].value_counts().sort_index()
+clean_df.groupby('cluster')[percentages_columns].mean().round(1)
+clean_df.groupby("cluster")[["County Name", "State"]].head(2)
